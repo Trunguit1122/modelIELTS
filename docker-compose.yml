@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ielts-api:
+    build: .
+    container_name: ielts-scoring-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount models as volumes for easy updates
+      - ./ielts-writing-v3-classification:/app/ielts-writing-v3-classification
+      - ./speaking-cefr-roberta:/app/speaking-cefr-roberta
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
