@@ -54,6 +54,8 @@ tmp/
 *.mp3
 test_audio/
 
-# Models (included in Docker image)
+# Models - Download at runtime (không commit vào git)
 ielts-writing-v3-classification/
 speaking-cefr-roberta/
+models/
+*.tar.gz

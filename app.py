@@ -33,8 +33,12 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ======================== CONFIG ========================
-WRITING_MODEL_DIR = "./ielts-writing-v3-classification"  # Classification model (12 classes)
-SPEAKING_MODEL_DIR = "./speaking-cefr-roberta"  # New model trained on ICNALE + CEFR-Explorer
+# Lấy đường dẫn gốc từ biến môi trường (mặc định /models cho Docker, hoặc "." cho local)
+BASE_MODEL_DIR = os.getenv("MODEL_DIR", ".")
+
+# Xây dựng đường dẫn tuyệt đối
+WRITING_MODEL_DIR = os.path.join(BASE_MODEL_DIR, "ielts-writing-v3-classification")  # Classification model (12 classes)
+SPEAKING_MODEL_DIR = os.path.join(BASE_MODEL_DIR, "speaking-cefr-roberta")  # New model trained on ICNALE + CEFR-Explorer
 ENABLE_WHISPER = True  # Set to False to disable Whisper (saves memory)
 
 # Writing model band classes (for classification)

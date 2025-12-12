@@ -34,3 +34,9 @@ Thumbs.db
 
 # Test files
 test_*.py
+
+# Models - Quan trọng để build context nhẹ
+ielts-writing-v3-classification
+speaking-cefr-roberta
+models
+*.tar.gz
